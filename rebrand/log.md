@@ -48,3 +48,21 @@ Every time Malik rejects, redirects or overrides something Claude proposed. The 
 - **Resume PDF: remove it.** A new spot for it comes later. The old About page still links to the file, so it's deleted in the post-launch cleanup PR, not before. Until then the live link keeps working and the new site doesn't link to it.
 - **Contact email:** malikfelix50@gmail.com.
 - **Git:** one small branch and PR per change, shipped to production behind a feature flag (Judgment call 2). `.env` and `dist/` get untracked.
+
+---
+
+## 2026-12-14: Feature flag
+
+**What changed:** added the `VITE_REBRAND` build flag. With it on, Vite builds the new site from `src/site/`, which is a placeholder shell for now. With it off, Vite builds the current site exactly as before. Netlify turns it on for PR previews and branch deploys. Production is off until Malik flips it.
+
+**Why:** Malik wants small PRs merged to `main` and shipped continuously, with nothing visible to the public until launch (Judgment call 2).
+
+**How it works:** a small Vite plugin swaps the page's entry script when the flag is on, so each build contains only one site. Verified: the flag-off build is byte-for-byte identical to what's live today (same file hashes as malikfelix.com), and the flag-on bundle has no old-site code in it.
+
+**Alternatives:** a runtime switch using a cookie or query string. It would ship both sites to every visitor or need an edge function to route between them, and it fits poorly with pre-rendered pages.
+
+**Tradeoff accepted:** launching requires a redeploy instead of an instant toggle. A rollback also needs a redeploy, or Netlify's one-click rollback.
+
+**A wrinkle found while building it:** values in `netlify.toml` override the Netlify UI. So production is deliberately left out of the file; otherwise flipping it in the UI would do nothing. The first try also silently built the old site with the flag on, because Vite had already read the script tag before the swap ran. The rebuild-and-diff check is what caught it.
+
+**Screenshots:** `01-feature-flag-before-home-*` (current site), `01-feature-flag-after-flag-off-home-*` (identical files), `01-feature-flag-after-flag-on-home-*` (new shell).
