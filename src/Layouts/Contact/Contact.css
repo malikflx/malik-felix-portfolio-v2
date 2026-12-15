@@ -63,9 +63,4 @@ a .cta-contact-button {
   .contact-info .socials {
     align-items: flex-start;
   }
-
-  .dynamic-contact-form {
-    max-width: 767px;
-    margin: 0 auto;
-  }
 }

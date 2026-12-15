@@ -12,6 +12,7 @@ Every time Malik rejects, redirects or overrides something Claude proposed. The 
 |---|---|---|---|---|---|
 | 1 | 2026-12-14 | Move the story page to `/the-edit` and 301-redirect `/about` there. | Keep the URL `/about`. The page is still called The Edit, but it lives at `/about`. | "while the-edit sounds great, I think we should keep /about for SEO purposes." | 00-baseline-live-about-1440, 00-baseline-live-about-390 |
 | 2 | 2026-12-14 | Do the relaunch on one long-lived `rebrand` branch with one PR per phase, and leave the live site alone until launch. | Small PRs with one branch each, merged to `main` and shipped to production behind a feature flag. The new site stays hidden until the flag is flipped. | "I still believe in small PRs and I believe in one branch per PR. We should feature flag this change and make it so we can still release to prod without showing changes publically until we flip the switch." | n/a (process) |
+| 3 | 2026-12-15 | Keep the old contact form working by moving the EmailJS keys into Netlify environment variables, then untrack `.env`. | Drop EmailJS completely and replace the form on the live site now with a plain email link (option A). Revisit forms later, possibly with a different email service plus Netlify Forms. | "It's currently not working and I don't plan to put work into it. I may go with a different email service and couple it with netlify forms later." | 02-contact-email-link-before-contact-*, 02-contact-email-link-after-contact-* |
 
 ---
 
@@ -66,3 +67,19 @@ Every time Malik rejects, redirects or overrides something Claude proposed. The 
 **A wrinkle found while building it:** values in `netlify.toml` override the Netlify UI. So production is deliberately left out of the file; otherwise flipping it in the UI would do nothing. The first try also silently built the old site with the flag on, because Vite had already read the script tag before the swap ran. The rebuild-and-diff check is what caught it.
 
 **Screenshots:** `01-feature-flag-before-home-*` (current site), `01-feature-flag-after-flag-off-home-*` (identical files), `01-feature-flag-after-flag-on-home-*` (new shell).
+
+---
+
+## 2026-12-15: Contact form replaced with an email link
+
+**What changed:** removed the project-inquiry form from the live Contact page. The page now says "Email me directly at malikfelix50@gmail.com or schedule a call below." EmailJS is uninstalled and `.env` is no longer tracked in git. This is the one change the public sees before launch.
+
+**Why:** Judgment call 3. The form was already broken, and it was a freelance intake form (project type, budget, timeline), which the new brand doesn't do.
+
+**Alternatives:** keep the keys in git until launch, or untrack them and leave a broken form up.
+
+**Tradeoff accepted:** no form on the site for now. Email and Calendly cover it until a Netlify Forms setup is decided.
+
+**To-do for Malik:** delete the service in the EmailJS dashboard. The old keys stay in git history.
+
+**Screenshots:** `02-contact-email-link-before-contact-*`, `02-contact-email-link-after-contact-*`
