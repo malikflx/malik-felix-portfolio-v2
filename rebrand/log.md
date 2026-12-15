@@ -1,0 +1,50 @@
+# Rebrand decision log
+
+Raw notes for the Out of Cycle essay. Newest at the bottom.
+
+---
+
+## Judgment calls
+
+Every time Malik rejects, redirects or overrides something Claude proposed. The reason is in Malik's own words; if he didn't give one, Claude asks before logging it. Newest at the bottom.
+
+| # | Date | Claude proposed | Malik decided instead | Malik's reason (his words) | Screenshots |
+|---|---|---|---|---|---|
+| 1 | 2026-12-14 | Move the story page to `/the-edit` and 301-redirect `/about` there. | Keep the URL `/about`. The page is still called The Edit, but it lives at `/about`. | "while the-edit sounds great, I think we should keep /about for SEO purposes." | 00-baseline-live-about-1440, 00-baseline-live-about-390 |
+| 2 | 2026-12-14 | Do the relaunch on one long-lived `rebrand` branch with one PR per phase, and leave the live site alone until launch. | Small PRs with one branch each, merged to `main` and shipped to production behind a feature flag. The new site stays hidden until the flag is flipped. | "I still believe in small PRs and I believe in one branch per PR. We should feature flag this change and make it so we can still release to prod without showing changes publically until we flip the switch." | n/a (process) |
+
+---
+
+## Change log
+
+## 2026-12-14: Baseline of the old site
+
+**What changed:** nothing yet. Captured the live site as it stands: home, about, work and contact, at 1440px and 390px.
+
+**What the old site says about itself:** it's a freelance pitch. The first buttons are "Get a Website" and "Meet Malik"; there's a bright blue band reading "Let's discover your digital edge!", two client testimonials, a Services list (Mobile First Development, UX Design, API Integrations, Website Maintenance) and a project-inquiry form. The headline is a typed-out "Hey! I'm Malik". It's a capable site for a person selling websites, and none of that is the job anymore.
+
+**A thing you can't see in a screenshot:** every page sends crawlers and link previews the same empty HTML shell and the same title. Share the About page on LinkedIn and the preview knows nothing about it. That's the main technical reason for the rebuild, alongside the brand.
+
+**Screenshots:** `00-baseline-live-{home,about,work,contact}-{1440,390}.png`
+
+---
+
+## 2026-12-14: How to pre-render
+
+**Decision (proposed, pending Malik):** use `vite-react-ssg` and stay on Vite, React and React Router.
+
+**Why:** the brief asks for the simplest setup that fits the existing repo. This keeps the toolchain he already knows and still outputs one real HTML file per page.
+
+**Alternatives:** Astro (arguably the best fit for a mostly static magazine site, but a full move), Next.js static export (more framework than the site needs), or a hand-written prerender script (fewer dependencies, more to maintain).
+
+**Tradeoff accepted:** a smaller ecosystem than Astro or Next.js, in exchange for continuity.
+
+---
+
+## 2026-12-14: Phase 1 check-in answers
+
+- **DNS stays on DigitalOcean.** The DigitalOcean account has to stay open even though the droplet is gone, because it now serves DNS only. During cleanup, delete old droplet records but leave the account and the DNS zone in place.
+- **Routes:** The Edit lives at `/about` (Judgment call 1). Otherwise as proposed: `/features`, `/talks`, `/masthead`, `/contact`, with `/work` redirecting to `/features`.
+- **Resume PDF: remove it.** A new spot for it comes later. The old About page still links to the file, so it's deleted in the post-launch cleanup PR, not before. Until then the live link keeps working and the new site doesn't link to it.
+- **Contact email:** malikfelix50@gmail.com.
+- **Git:** one small branch and PR per change, shipped to production behind a feature flag (Judgment call 2). `.env` and `dist/` get untracked.
