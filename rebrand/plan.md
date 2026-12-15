@@ -63,7 +63,8 @@ The goal: merge the new site to `main` and ship it to production while the publi
 - Netlify sets the flag per deploy context:
   - **production:** off.
   - **deploy-preview and branch-deploy:** on, so every PR's preview shows the new site, which is where screenshots come from.
-- **Flip:** set `VITE_REBRAND=true` for production in Netlify, then redeploy.
+- **Flip:** set `VITE_REBRAND=true` for production in the Netlify UI, then redeploy. Production is deliberately left out of `netlify.toml`, because values there override the UI.
+- **Local:** `npm run dev:rebrand` and `npm run build:rebrand`.
 - **Rollback:** unset it, then redeploy. Netlify's instant rollback to the previous deploy also works.
 - Redirects that differ between the two sites (`/work` → `/features`, the 404 page, `codeblack`) live in a `_redirects` file generated for each build, so the old site's SPA catch-all stays as it is until the flip.
 
