@@ -9,13 +9,13 @@ Written 2026-12-14. Source brief: "malikfelix.com relaunch: Claude Code brief".
 - **Positioning:** freelance-first ("Get a Website", "Let's discover your digital edge!", client testimonials, a Services list, a project-inquiry form via EmailJS). All of this conflicts with the brief and goes.
 - **Look:** light gray background, bright blue `#5BC0EB`-style accent (the brief says no bright blue), pill-ish bordered buttons, typed "Hey! I'm Malik" hero.
 - **Dependencies to drop:** styled-components (4 files), react-transition-group (1), EmailJS (2 packages), five Font Awesome packages plus the bogus `fortawesome` package, react-scroll and dotenv (unused).
-- **Housekeeping:** `.env` (EmailJS IDs) is committed to git, `dist/` is committed despite being gitignored, and there's a stray `.package-lock.json.swp`. `src/normalize.css` has an uncommitted formatting change that I've left alone.
+- **Housekeeping:** `.env` (EmailJS IDs) is committed to git. (Corrected 2026-12-15: `dist/` was never tracked.) There's a stray, untracked `.package-lock.json.swp`. `src/normalize.css` has an uncommitted formatting change that I've left alone.
 - **Logo kit:** `src/assets/malik-felix-logo-kit.zip` has all 20 files the brief lists. The old logo folders (`MF_Logo/`, `mf_logo_no_border/`) will be retired.
 
 ## DNS findings (needs your attention)
 
 - **Nameservers for malikfelix.com are DigitalOcean** (`ns1–3.digitalocean.com`). The registrar is Namecheap, but DNS is served from DigitalOcean. If that DigitalOcean account is closed along with the droplet, **the whole domain stops resolving**. Before cleanup, either keep the DigitalOcean account (DNS is free) or move DNS to Namecheap or Netlify DNS.
-- Apex `75.2.60.5` and `www` → `malikfelix.netlify.app`: both Netlify. Fine.
+- Apex `75.2.60.5` and `www` → `malikfelix.netlify.app`: both Netlify. (2026-12-15: the production site was actually named `test-malikfelix`, and `malikfelix` was the old v1 site. They're being renamed so `www` is correct; see log.md.)
 - `codeblack` → `hashnode.network`: the blog to retire and redirect.
 - There are no MX records, so there's no `@malikfelix.com` email. The contact email needs to be one you already use.
 - I can only check names I can guess. Listing every record needs the DigitalOcean DNS panel, to confirm nothing still points at the old droplet.
@@ -77,7 +77,6 @@ The goal: merge the new site to `main` and ship it to production while the publi
 1. `add-rebrand-audit`: `rebrand/` docs, baseline screenshots, screenshot script. No site change.
 2. `add-rebrand-feature-flag`: the flag, Netlify contexts and an empty new-site shell. Production unchanged. ✅ #11
 3. `replace-contact-form-with-email-link`: remove the EmailJS form from the live site, uninstall EmailJS, untrack `.env` (Judgment call 3).
-3b. `untrack-dist`: remove `dist/` and the stray `.swp` from git.
 4. `add-ssg-and-typescript`: `vite-react-ssg` and TypeScript for the new site only.
 5. `add-design-tokens-and-fonts`: colors, type scale, spacing, self-hosted Bodoni Moda and DM Sans.
 6. `add-logo-kit-and-favicons`: unpack the logo kit and generate the favicon and app icon set.
@@ -97,6 +96,6 @@ The goal: merge the new site to `main` and ship it to production while the publi
 2. **Routes:** are the URLs above OK, especially `/the-edit` and `/talks`?
 3. **Resume PDF** (`public/Malik_Felix_Resume_.pdf`): keep it linked for the employer audience, update it, or remove it?
 4. **Contact email:** which address goes on the site?
-5. **Git:** OK to work on a `rebrand` branch and to untrack `.env` and `dist/`?
+5. **Git:** OK to work on a `rebrand` branch and to untrack `.env` and `dist/`? (`dist/` turned out not to be tracked.)
 
 Answers: DNS stays on DigitalOcean. The Edit lives at `/about`. Remove the resume (at the post-launch cleanup). Email is malikfelix50@gmail.com. Small branches and PRs behind a feature flag.
