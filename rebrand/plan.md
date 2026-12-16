@@ -75,8 +75,9 @@ The goal: merge the new site to `main` and ship it to production while the publi
 ## PR sequence (Phases 1–2)
 
 1. `add-rebrand-audit`: `rebrand/` docs, baseline screenshots, screenshot script. No site change.
-2. `untrack-env-and-dist`: remove `.env`, `dist/` and the stray `.swp` from git, and add `.env` to `.gitignore`. EmailJS keys move into Netlify environment variables, so the live contact form keeps working.
-3. `add-rebrand-feature-flag`: the flag, the split build, Netlify contexts and an empty new-site shell. Production unchanged.
+2. `add-rebrand-feature-flag`: the flag, Netlify contexts and an empty new-site shell. Production unchanged. ✅ #11
+3. `replace-contact-form-with-email-link`: remove the EmailJS form from the live site, uninstall EmailJS, untrack `.env` (Judgment call 3).
+3b. `untrack-dist`: remove `dist/` and the stray `.swp` from git.
 4. `add-ssg-and-typescript`: `vite-react-ssg` and TypeScript for the new site only.
 5. `add-design-tokens-and-fonts`: colors, type scale, spacing, self-hosted Bodoni Moda and DM Sans.
 6. `add-logo-kit-and-favicons`: unpack the logo kit and generate the favicon and app icon set.

@@ -12,7 +12,6 @@
     "build:rebrand": "VITE_REBRAND=true vite build"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.3.3",
     "@fortawesome/fontawesome-free-regular": "^5.0.13",
     "@fortawesome/fontawesome-free-solid": "^5.0.13",
     "@fortawesome/fontawesome-svg-core": "^6.5.1",
@@ -21,7 +20,6 @@
     "@fortawesome/free-solid-svg-icons": "^6.5.1",
     "@fortawesome/react-fontawesome": "^0.2.0",
     "dotenv": "^16.4.5",
-    "emailjs-com": "^3.2.0",
     "fortawesome": "^0.0.1-security",
     "normalize.css": "^8.0.1",
     "react": "^18.2.0",

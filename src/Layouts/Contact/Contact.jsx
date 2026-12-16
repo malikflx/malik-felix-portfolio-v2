@@ -1,5 +1,4 @@
 import Mailto from '../../Components/Buttons/Mailto.jsx';
-import ContactForm from '../../Components/Contact/ContactForm.jsx';
 import './Contact.css';
 import SecondaryButton from '../../Components/Buttons/SecondaryButton.jsx';
 import Socials from '../../Components/Socials/Socials.jsx';
@@ -12,10 +11,8 @@ const Contact = () => {
         <div className="contact-intro">
           <h2 className="contact-title">Let&apos;s Connect</h2>
           <p>
-            Get in touch with me in a way that works best for you! If
-            you&apos;re looking for a speedy response, feel free to drop me a
-            quick message using the form below. Alternatively, if you prefer a
-            more personalized touch, email me directly at{' '}
+            Get in touch with me in a way that works best for you! Email me
+            directly at{' '}
             <span className="email-address">
               <Mailto
                 className="email-link"
@@ -23,7 +20,7 @@ const Contact = () => {
                 mailto="mailto:malikfelix50@gmail.com"
               />
             </span>
-            . Looking forward to hearing from you!
+            {' '}or schedule a call below. Looking forward to hearing from you!
           </p>
           <div className="contact-info">
             <div className="contact-cta">
@@ -35,9 +32,6 @@ const Contact = () => {
             </div>
             <Socials />
           </div>
-        </div>
-        <div className="dynamic-contact-form">
-          <ContactForm />
         </div>
       </div>
     </div>
