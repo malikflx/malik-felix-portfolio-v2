@@ -1,4 +1,6 @@
 /* eslint-env node */
+import { rmSync } from 'node:fs'
+import { join } from 'node:path'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -16,6 +18,8 @@ const rebrandEntry = (enabled) => ({
       return html
         .replace('/src/main.jsx', '/src/site/main.tsx')
         .replace(/<link rel="icon"[^>]*>\s*/, '')
+        // each page sets its own <title> with <Head>
+        .replace(/<title>[^<]*<\/title>\s*/, '')
     },
   },
 })
@@ -52,5 +56,16 @@ export default defineConfig(({ mode }) => {
       rebrandEntry(env.VITE_REBRAND === 'true'),
       noindex(env.SITE_NOINDEX === 'true'),
     ],
+    // Used only by `vite-react-ssg build` (the rebrand build; see scripts/build.mjs).
+    ssgOptions: {
+      entry: 'src/site/main.tsx',
+      // /about -> /about/index.html, which Netlify serves at /about
+      dirStyle: 'nested',
+      formatting: 'none',
+      // build-time manifests; don't publish them
+      onFinished(dir) {
+        rmSync(join(dir, '.vite'), { recursive: true, force: true })
+      },
+    },
   }
 })

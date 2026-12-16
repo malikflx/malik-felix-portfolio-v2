@@ -1,0 +1,21 @@
+import { Head } from 'vite-react-ssg'
+
+// Placeholder until the cover page is built (Phase 3).
+export default function Home() {
+  return (
+    <main className="placeholder">
+      <Head>
+        <title>Malik Felix</title>
+        <meta
+          name="description"
+          content="Malik Felix: software engineer, writer of Out of Cycle, and builder of Personifi."
+        />
+      </Head>
+      <p className="kicker">№ 01 · Relaunch in progress</p>
+      <h1>Malik Felix</h1>
+      <p className="note">
+        This is the rebrand preview. It's only built when the rebrand flag is on.
+      </p>
+    </main>
+  )
+}
