@@ -20,10 +20,37 @@ const rebrandEntry = (enabled) => ({
   },
 })
 
+// SITE_NOINDEX=true asks search engines to skip the whole site. Set only on
+// the dev site (editorial-malikfelix), never on production. It adds a robots
+// meta tag to the page and an X-Robots-Tag header for every path (Netlify
+// _headers), so files like images and PDFs are covered too.
+const noindex = (enabled) => ({
+  name: 'site-noindex',
+  transformIndexHtml(html) {
+    if (!enabled) return html
+    return html.replace(
+      '</head>',
+      '  <meta name="robots" content="noindex, nofollow" />\n</head>',
+    )
+  },
+  generateBundle() {
+    if (!enabled) return
+    this.emitFile({
+      type: 'asset',
+      fileName: '_headers',
+      source: '/*\n  X-Robots-Tag: noindex, nofollow\n',
+    })
+  },
+})
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
-    plugins: [react(), rebrandEntry(env.VITE_REBRAND === 'true')],
+    plugins: [
+      react(),
+      rebrandEntry(env.VITE_REBRAND === 'true'),
+      noindex(env.SITE_NOINDEX === 'true'),
+    ],
   }
 })
