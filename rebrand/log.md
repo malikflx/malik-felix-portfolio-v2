@@ -13,6 +13,8 @@ Every time Malik rejects, redirects or overrides something Claude proposed. The 
 | 1 | 2026-12-14 | Move the story page to `/the-edit` and 301-redirect `/about` there. | Keep the URL `/about`. The page is still called The Edit, but it lives at `/about`. | "while the-edit sounds great, I think we should keep /about for SEO purposes." | 00-baseline-live-about-1440, 00-baseline-live-about-390 |
 | 2 | 2026-12-14 | Do the relaunch on one long-lived `rebrand` branch with one PR per phase, and leave the live site alone until launch. | Small PRs with one branch each, merged to `main` and shipped to production behind a feature flag. The new site stays hidden until the flag is flipped. | "I still believe in small PRs and I believe in one branch per PR. We should feature flag this change and make it so we can still release to prod without showing changes publically until we flip the switch." | n/a (process) |
 | 3 | 2026-12-15 | Keep the old contact form working by moving the EmailJS keys into Netlify environment variables, then untrack `.env`. | Drop EmailJS completely and replace the form on the live site now with a plain email link (option A). Revisit forms later, possibly with a different email service plus Netlify Forms. | "It's currently not working and I don't plan to put work into it. I may go with a different email service and couple it with netlify forms later." | 02-contact-email-link-before-contact-*, 02-contact-email-link-after-contact-* |
+| 4 | 2026-12-15 | Rename the production Netlify site from `test-malikfelix` to something new, like `malik-felix-site`. | Take back the `malikfelix` name for the production site, freeing it from the old v1 site. | "I chose malikfelix to be consistent with the live site. It's less guessing when needing to deal with DNS changes and as you can see, I aleady assumed this in digital ocean so the www. CNAME was pointing to the wrong place." | n/a (infrastructure) |
+| 5 | 2026-12-15 | Delete the old v1 Netlify site to free the `malikfelix` name. | Keep it, renamed to `malikfelixold`. | "I'm not yet finished with this buildout and I may go all the way back to this site in the essay to talk about the transformation." | 00-baseline-legacy-netlify-home-1440, 00-baseline-legacy-netlify-home-390 |
 
 ---
 
@@ -83,3 +85,19 @@ Every time Malik rejects, redirects or overrides something Claude proposed. The 
 **To-do for Malik:** delete the service in the EmailJS dashboard. The old keys stay in git history.
 
 **Screenshots:** `02-contact-email-link-before-contact-*`, `02-contact-email-link-after-contact-*`
+
+---
+
+## 2026-12-15: Untangling Netlify
+
+**What we found:** the Netlify site serving malikfelix.com was named `test-malikfelix`, because `malikfelix` was taken by an older site. That older site is v1 of the portfolio: a teal gradient, "Software engineer in the NYC metro area", "Are you on the digital map?" Meanwhile the `www` DNS record pointed at `malikfelix.netlify.app`, the v1 site's address. Malik had assumed the production site carried that name. It kept working only because Netlify routes by domain name, not by the CNAME target.
+
+**My mistake along the way:** I first read the "test" name as a sign that the repo wasn't wired to production, and suggested relinking. It was wired correctly; the name was the only odd thing. The giveaway was that `test-malikfelix.netlify.app` served the exact same bundle file as malikfelix.com.
+
+**Decision:** rename the v1 site to `malikfelixold` (Judgment call 5) and the production site to `malikfelix` (Judgment call 4). The existing `www` record then becomes correct without a change.
+
+**Order of operations:** temporarily point `www` at `test-malikfelix.netlify.app`, do both renames, point `www` back, and reconnect the repo.
+
+**Also corrected:** the audit said `dist/` was committed to git. It wasn't; only `.env` was. The planned `untrack-dist` PR is dropped.
+
+**Screenshots:** `00-baseline-legacy-netlify-home-*` (the v1 site, captured before the rename)
