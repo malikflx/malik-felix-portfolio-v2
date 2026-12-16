@@ -4,6 +4,10 @@
   functions = "netlify/functions"
   publish = "dist"
 
+# Vite 8 needs Node 20.19+ (or 22.12+). Applies to every site built from this repo.
+[build.environment]
+  NODE_VERSION = "22"
+
   ## Uncomment to use this redirect for Single Page Applications like create-react-app.
   ## Not needed for static site generators.
   #[[redirects]]
