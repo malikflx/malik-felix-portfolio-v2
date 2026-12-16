@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build.mjs",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "dev:rebrand": "VITE_REBRAND=true vite",
-    "build:rebrand": "VITE_REBRAND=true vite build"
+    "build:rebrand": "VITE_REBRAND=true node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free-regular": "^5.0.13",
@@ -27,7 +28,8 @@
     "react-router-dom": "^6.20.0",
     "react-scroll": "^1.9.0",
     "react-transition-group": "^4.4.5",
-    "styled-components": "^6.1.1"
+    "styled-components": "^6.1.1",
+    "vite-react-ssg": "^0.9.3"
   },
   "devDependencies": {
     "@types/react": "^18.2.37",
@@ -37,6 +39,7 @@
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.4",
+    "typescript": "^5.9.3",
     "vite": "^8.4.4"
   }
 }
