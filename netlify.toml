@@ -19,3 +19,13 @@
   #  publish = "dist" # Folder with the static content for _redirect file
 
   ## more info on configuring this file: https://ntl.fyi/file-based-build-config
+
+# Rebrand feature flag (see rebrand/plan.md).
+# On for PR previews and branch deploys. Production is deliberately not set
+# here: values in this file override the Netlify UI, and launch is flipped by
+# setting VITE_REBRAND=true for production in the UI and redeploying.
+[context.deploy-preview.environment]
+  VITE_REBRAND = "true"
+
+[context.branch-deploy.environment]
+  VITE_REBRAND = "true"
