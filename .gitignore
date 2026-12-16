@@ -28,3 +28,6 @@ dist-ssr
 
 # Local environment
 .env
+
+# Rebrand working files stay local: log, plan, screenshots, scripts (essay raw material)
+rebrand/
