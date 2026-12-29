@@ -50,10 +50,14 @@ const noindex = (enabled) => ({
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
+  const rebrand = env.VITE_REBRAND === 'true'
   return {
+    // The new site has its own static files (favicons, manifest). The old
+    // site's public/ (catch-all redirect, resume PDF) stays with the old site.
+    publicDir: rebrand ? 'src/site/public' : 'public',
     plugins: [
       react(),
-      rebrandEntry(env.VITE_REBRAND === 'true'),
+      rebrandEntry(rebrand),
       noindex(env.SITE_NOINDEX === 'true'),
     ],
     // Used only by `vite-react-ssg build` (the rebrand build; see scripts/build.mjs).
@@ -62,13 +66,17 @@ export default defineConfig(({ mode }) => {
       // /about -> /about/index.html, which Netlify serves at /about
       dirStyle: 'nested',
       formatting: 'none',
-      // vite-react-ssg preloads every font file on every page. Keep only the
-      // body font (used everywhere); the rest load when a page uses them.
+      // vite-react-ssg preloads every font and image on every page (images
+      // with a crossorigin flag the <img> doesn't have, so they'd download
+      // twice). Keep only the body font, used everywhere; the rest load when
+      // a page uses them.
       onPageRendered(_route, html) {
-        return html.replace(
-          /<link rel="preload" as="font"[^>]*href="(?![^"]*dm-sans-latin-opsz-normal)[^"]*"[^>]*>/g,
-          '',
-        )
+        return html
+          .replace(
+            /<link rel="preload" as="font"[^>]*href="(?![^"]*dm-sans-latin-opsz-normal)[^"]*"[^>]*>/g,
+            '',
+          )
+          .replace(/<link rel="preload" as="image"[^>]*>/g, '')
       },
       // build-time manifests; don't publish them
       onFinished(dir) {
