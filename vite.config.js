@@ -62,6 +62,14 @@ export default defineConfig(({ mode }) => {
       // /about -> /about/index.html, which Netlify serves at /about
       dirStyle: 'nested',
       formatting: 'none',
+      // vite-react-ssg preloads every font file on every page. Keep only the
+      // body font (used everywhere); the rest load when a page uses them.
+      onPageRendered(_route, html) {
+        return html.replace(
+          /<link rel="preload" as="font"[^>]*href="(?![^"]*dm-sans-latin-opsz-normal)[^"]*"[^>]*>/g,
+          '',
+        )
+      },
       // build-time manifests; don't publish them
       onFinished(dir) {
         rmSync(join(dir, '.vite'), { recursive: true, force: true })
