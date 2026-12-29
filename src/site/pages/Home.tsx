@@ -1,4 +1,5 @@
 import { Head } from 'vite-react-ssg'
+import wordmark from '../assets/logo/wordmark-cream.svg'
 
 // Placeholder until the cover page is built (Phase 3).
 export default function Home() {
@@ -14,7 +15,9 @@ export default function Home() {
       <p className="kicker">
         <span className="issue-no">№</span> 01 · Relaunch in progress
       </p>
-      <h1>Malik Felix</h1>
+      <h1>
+        <img className="wordmark" src={wordmark} alt="Malik Felix" width={9145} height={2100} />
+      </h1>
       <p className="note">
         This is the rebrand preview. It's only built when the rebrand flag is on.
       </p>
