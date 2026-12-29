@@ -1,5 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
+import SiteHeader from './components/SiteHeader'
+import SiteFooter from './components/SiteFooter'
 
 // Shared shell for every page. Site-wide head tags live here; each page sets
 // its own title and description with <Head>.
@@ -13,9 +15,17 @@ export default function Layout() {
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#070b14" />
+        <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#f2ece1" media="(prefers-color-scheme: light)" />
       </Head>
-      <Outlet />
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <SiteHeader />
+      <div id="main">
+        <Outlet />
+      </div>
+      <SiteFooter />
     </>
   )
 }

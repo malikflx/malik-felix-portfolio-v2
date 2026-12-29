@@ -10,9 +10,6 @@
  * one of its subsets lists the space character in its unicode-range, so any
  * text pulls in all of them (16 files, ~570 KB a page). The site is English,
  * so only the Latin files load.
- *
- * DM Sans has no "№" glyph. Bodoni Moda has it in its "extra" file, declared
- * below for that one character only (see .issue-no in base.css).
  */
 @font-face {
   font-family: 'DM Sans Variable';
@@ -48,15 +45,4 @@
   font-weight: 400 900;
   src: url('@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-italic.woff2')
     format('woff2-variations');
-}
-
-/* № only */
-@font-face {
-  font-family: 'Bodoni Moda Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 900;
-  src: url('@fontsource-variable/bodoni-moda/files/bodoni-moda-extra-opsz-normal.woff2')
-    format('woff2-variations');
-  unicode-range: U+2116;
 }

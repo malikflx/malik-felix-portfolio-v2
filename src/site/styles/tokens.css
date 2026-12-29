@@ -6,6 +6,9 @@
  * #0A192F; this site is cream #F2ECE1 on near-black navy #070B14.
  * Contrast ratios are measured against --color-bg (WCAG AA: 4.5:1 body text,
  * 3:1 large text and UI parts).
+ *
+ * Light mode follows the visitor's system setting and turns the palette back
+ * around: Out of Cycle's own navy #0A192F on the cream (see the end of file).
  */
 :root {
   /* Color */
@@ -16,6 +19,7 @@
   --color-rule: #3a3833; /* thin decorative rules only. 1.7:1 */
   --color-rule-strong: #6e685e; /* borders that must be seen. 3.6:1 */
   --color-focus: var(--color-text);
+  color-scheme: dark;
   /* --color-accent: not decided yet (maybe a muted brass, or none). */
 
   /* Type families */
@@ -68,6 +72,19 @@
   --duration-base: 300ms;
   --duration-slow: 800ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light mode. Ratios against the cream #F2ECE1. */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg: #f2ece1; /* cream */
+    --color-text: #0a192f; /* Out of Cycle navy. 15.0:1 */
+    --color-text-muted: #4a4740; /* 7.9:1 */
+    --color-text-subtle: #665f55; /* 5.4:1 */
+    --color-rule: #cfc7b8; /* decorative only. 1.4:1 */
+    --color-rule-strong: #8c8477; /* 3.1:1 */
+    color-scheme: light;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
