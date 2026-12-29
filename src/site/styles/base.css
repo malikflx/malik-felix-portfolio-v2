@@ -79,13 +79,6 @@ hr {
   color: var(--color-text-subtle);
 }
 
-/* "№ 01": DM Sans has no № glyph, so issue numbers use the serif */
-.issue-no {
-  font-family: var(--font-serif-bodoni);
-  letter-spacing: 0;
-  text-transform: none;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;

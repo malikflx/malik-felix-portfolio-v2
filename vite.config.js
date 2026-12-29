@@ -3,6 +3,7 @@ import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import outOfCycleFeed from './vite-plugins/out-of-cycle-feed.js'
 
 // Rebrand feature flag. VITE_REBRAND=true builds the new site from
 // src/site/; anything else builds the current site untouched.
@@ -58,6 +59,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       rebrandEntry(rebrand),
+      outOfCycleFeed(rebrand),
       noindex(env.SITE_NOINDEX === 'true'),
     ],
     // Used only by `vite-react-ssg build` (the rebrand build; see scripts/build.mjs).

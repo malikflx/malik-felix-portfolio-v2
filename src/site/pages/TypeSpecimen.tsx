@@ -13,14 +13,14 @@ const faces: Face[] = [
   { id: 'bodoni-logo', name: 'Bodoni Moda, logo cut', note: 'Optical size 20, weight 500, as in the logo. Chosen.' },
 ]
 
-// Ratios are against --color-bg (#070B14). AA: 4.5 body text, 3 large text and UI.
+// Ratios are against --color-bg in each mode. AA: 4.5 body text, 3 large text and UI.
 const swatches = [
-  { token: '--color-bg', hex: '#070B14', ratio: '', use: 'Page background' },
-  { token: '--color-text', hex: '#F2ECE1', ratio: '16.7:1', use: 'Text and logo' },
-  { token: '--color-text-muted', hex: '#B9B2A6', ratio: '9.4:1', use: 'Secondary text' },
-  { token: '--color-text-subtle', hex: '#958E83', ratio: '6.1:1', use: 'Captions, kickers' },
-  { token: '--color-rule-strong', hex: '#6E685E', ratio: '3.6:1', use: 'Borders that must be seen' },
-  { token: '--color-rule', hex: '#3A3833', ratio: '1.7:1', use: 'Decorative rules only' },
+  { token: '--color-bg', dark: '#070B14', light: '#F2ECE1', use: 'Page background' },
+  { token: '--color-text', dark: '#F2ECE1 · 16.7:1', light: '#0A192F · 15.0:1', use: 'Text and logo' },
+  { token: '--color-text-muted', dark: '#B9B2A6 · 9.4:1', light: '#4A4740 · 7.9:1', use: 'Secondary text' },
+  { token: '--color-text-subtle', dark: '#958E83 · 6.1:1', light: '#665F55 · 5.4:1', use: 'Captions, kickers' },
+  { token: '--color-rule-strong', dark: '#6E685E · 3.6:1', light: '#8C8477 · 3.1:1', use: 'Borders that must be seen' },
+  { token: '--color-rule', dark: '#3A3833 · 1.7:1', light: '#CFC7B8 · 1.4:1', use: 'Decorative rules only' },
 ]
 
 function Specimen({ face }: { face: Face }) {
@@ -36,7 +36,7 @@ function Specimen({ face }: { face: Face }) {
       <p className="specimen__display">Building from nothing.</p>
 
       <p className="kicker">
-        <span className="issue-no">№</span> 02 · The Edit
+        The Edit
       </p>
       <h3 className="specimen__headline">The story only makes sense in the edit.</h3>
       <p className="specimen__lede">
@@ -53,12 +53,12 @@ function Specimen({ face }: { face: Face }) {
       </blockquote>
 
       <h3 className="specimen__section">
-        <span className="specimen__num">03</span> Talks &amp; Topics
+        Talks &amp; Topics
       </h3>
       <p className="specimen__italic">
         <em>Italic: an aside, a title, a word that needs weight.</em>
       </p>
-      <p className="specimen__figures">0123456789 · № · &amp; · “Quotes” · 2027</p>
+      <p className="specimen__figures">0123456789 · &amp; · “Quotes” · 2027</p>
     </section>
   )
 }
@@ -98,10 +98,8 @@ export default function TypeSpecimen() {
               </span>
               <span className="palette__meta">
                 <code>{s.token}</code>
-                <span>
-                  {s.hex}
-                  {s.ratio && ` · ${s.ratio}`}
-                </span>
+                <span>Dark {s.dark}</span>
+                <span>Light {s.light}</span>
                 <span>{s.use}</span>
               </span>
             </li>
