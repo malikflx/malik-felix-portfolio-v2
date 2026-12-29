@@ -1,0 +1,79 @@
+/*
+ * Design tokens for the rebranded site. Everything visual should come from
+ * here: colors, type, spacing, rules and motion.
+ *
+ * Palette: Out of Cycle's colors inverted. Out of Cycle is cream on navy
+ * #0A192F; this site is cream #F2ECE1 on near-black navy #070B14.
+ * Contrast ratios are measured against --color-bg (WCAG AA: 4.5:1 body text,
+ * 3:1 large text and UI parts).
+ */
+:root {
+  /* Color */
+  --color-bg: #070b14; /* near-black navy */
+  --color-text: #f2ece1; /* cream: text and logo. 16.7:1 */
+  --color-text-muted: #b9b2a6; /* secondary text. 9.4:1 */
+  --color-text-subtle: #958e83; /* captions, meta, kickers. 6.1:1 */
+  --color-rule: #3a3833; /* thin decorative rules only. 1.7:1 */
+  --color-rule-strong: #6e685e; /* borders that must be seen. 3.6:1 */
+  --color-focus: var(--color-text);
+  /* --color-accent: not decided yet (maybe a muted brass, or none). */
+
+  /* Type families */
+  --font-body: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif-georgia: Georgia, 'Times New Roman', serif;
+  --font-serif-bodoni: 'Bodoni Moda Variable', Georgia, 'Times New Roman', serif;
+  /* Headline face: Bodoni Moda at the logo's settings (optical size 20,
+     weight 500). Chosen on /type, 2026-12-29. Georgia is the fallback. */
+  --font-headline: var(--font-serif-bodoni);
+  --font-headline-settings: 'opsz' 20;
+  --font-headline-weight: 500;
+
+  /* Type scale: fluid, mobile first (390px) to desktop (1440px) */
+  --text-xs: 0.8125rem; /* 13px: kickers, captions */
+  --text-sm: 0.9375rem; /* 15px: meta, small print */
+  --text-base: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); /* 17–19px: body */
+  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); /* 20–24px: lede, subheads */
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); /* 24–36px: section heads */
+  --text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); /* 32–56px: page heads */
+  --text-3xl: clamp(2.75rem, 1.6rem + 5vw, 6rem); /* 44–96px: feature heads */
+  --text-display: clamp(3.5rem, 1.5rem + 9vw, 10rem); /* 56–160px: cover */
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-body: 1.6;
+  --tracking-kicker: 0.12em;
+  --measure: 66ch; /* comfortable line length for body text */
+
+  /* Spacing: 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --space-gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem); /* page side margin */
+  --space-section: clamp(4rem, 2rem + 8vw, 10rem); /* between sections */
+  --page-max: 90rem; /* 1440px */
+
+  /* Rules */
+  --rule-thin: 1px;
+  --rule-thick: 3px;
+
+  /* Motion: restrained. Turned off for people who ask for less motion. */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 800ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
