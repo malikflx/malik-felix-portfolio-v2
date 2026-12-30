@@ -24,13 +24,15 @@
 
   /* Type families */
   --font-body: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif-georgia: Georgia, 'Times New Roman', serif;
   --font-serif-bodoni: 'Bodoni Moda Variable', Georgia, 'Times New Roman', serif;
   /* Headline face: Bodoni Moda at the logo's settings (optical size 20,
-     weight 500). Chosen on /type, 2026-12-29. Georgia is the fallback. */
+     weight 500). Georgia is the fallback. */
   --font-headline: var(--font-serif-bodoni);
   --font-headline-settings: 'opsz' 20;
   --font-headline-weight: 500;
+  /* Block face for the cover line and all headings, in capitals. Bodoni stays
+     for the logo and the italic lines (Anton has no italic). */
+  --font-block: 'Anton', Impact, 'Arial Narrow', sans-serif;
 
   /* Type scale: fluid, mobile first (390px) to desktop (1440px) */
   --text-xs: 0.8125rem; /* 13px: kickers, captions */
@@ -40,6 +42,7 @@
   --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); /* 24–36px: section heads */
   --text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); /* 32–56px: page heads */
   --text-3xl: clamp(2.75rem, 1.6rem + 5vw, 6rem); /* 44–96px: feature heads */
+  --text-block: clamp(3.25rem, 1.2rem + 8.4vw, 9rem); /* 52–144px: block type */
   --text-display: clamp(3.5rem, 1.5rem + 9vw, 10rem); /* 56–160px: cover */
 
   --leading-tight: 1.05;

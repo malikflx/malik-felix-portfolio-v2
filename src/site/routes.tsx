@@ -4,7 +4,6 @@ import Home from './pages/Home'
 import Placeholder from './pages/Placeholder'
 import Talks from './pages/Talks'
 import TheEdit from './pages/TheEdit'
-import TypeSpecimen from './pages/TypeSpecimen'
 import { sections } from './content/site'
 
 // One entry per page. Each route here becomes its own pre-rendered HTML file.
@@ -28,8 +27,6 @@ export const routes: RouteRecord[] = [
           entry: 'src/site/pages/Placeholder.tsx',
         }),
       })),
-      // Headline font test (Georgia vs Bodoni Moda). Remove before launch.
-      { path: 'type', element: <TypeSpecimen />, entry: 'src/site/pages/TypeSpecimen.tsx' },
     ],
   },
 ]
