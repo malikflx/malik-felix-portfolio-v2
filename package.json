@@ -15,6 +15,7 @@
   "dependencies": {
     "@fontsource-variable/bodoni-moda": "^6.0.0",
     "@fontsource-variable/dm-sans": "^6.0.1",
+    "@fontsource/anton": "^6.0.1",
     "@fortawesome/fontawesome-free-regular": "^5.0.13",
     "@fortawesome/fontawesome-free-solid": "^5.0.13",
     "@fortawesome/fontawesome-svg-core": "^6.5.1",

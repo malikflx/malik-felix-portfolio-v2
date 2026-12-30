@@ -26,6 +26,30 @@
   transform: none;
 }
 
+/* Block type: the cover line and every heading */
+.cover__line,
+main h1:not(.cover__name),
+main h2:not(.kicker),
+main h3,
+.contents__title,
+.talks__credits dt,
+.edit__stop,
+.edit__paper dt {
+  font-family: var(--font-block);
+  font-variation-settings: normal;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* The biggest type: the cover line and page titles */
+.cover__line,
+main h1:not(.cover__name) {
+  font-size: var(--text-block);
+  line-height: 1;
+  text-wrap: balance;
+}
+
 /* Header strip */
 .site-header {
   display: flex;
@@ -131,14 +155,7 @@
 
 .cover__line {
   margin-top: var(--space-2);
-  max-width: 14ch;
-  font-family: var(--font-headline);
-  font-size: var(--text-3xl);
-  font-style: italic;
-  font-variation-settings: var(--font-headline-settings);
-  font-weight: var(--font-headline-weight);
-  line-height: var(--leading-tight);
-  text-wrap: balance;
+  max-width: 13ch;
 }
 
 .cover__dek {
@@ -287,10 +304,7 @@
 }
 
 .contents__title {
-  font-family: var(--font-headline);
   font-size: var(--text-xl);
-  font-variation-settings: var(--font-headline-settings);
-  font-weight: var(--font-headline-weight);
   line-height: var(--leading-snug);
 }
 
@@ -398,10 +412,6 @@
   gap: var(--space-4) var(--space-7);
 }
 
-.talks__header h1 {
-  font-size: var(--text-3xl);
-}
-
 .talks__intro {
   display: grid;
   gap: var(--space-4);
@@ -427,11 +437,16 @@
 }
 
 .talk__title {
-  font-size: min(var(--text-2xl), 3rem); /* keeps "The Well-Placed No" on one line */
+  font-size: var(--text-2xl);
 }
 
 .talk__title em {
   display: inline-block; /* "(the long way)" moves to a new line whole */
+  /* Anton has no italic, so the aside stays in Bodoni */
+  font-family: var(--font-headline);
+  font-variation-settings: var(--font-headline-settings);
+  font-weight: var(--font-headline-weight);
+  text-transform: none;
 }
 
 .talk__body {
@@ -463,10 +478,7 @@
 }
 
 .talks__credits dt {
-  font-family: var(--font-headline);
   font-size: var(--text-lg);
-  font-variation-settings: var(--font-headline-settings);
-  font-weight: var(--font-headline-weight);
 }
 
 .talks__credits dd {
@@ -520,10 +532,6 @@
 .edit__header {
   display: grid;
   gap: var(--space-4) var(--space-7);
-}
-
-.edit__header h1 {
-  font-size: var(--text-3xl);
 }
 
 .edit__intro {
@@ -603,10 +611,7 @@
 }
 
 .edit__stop {
-  font-family: var(--font-headline);
   font-size: var(--text-lg);
-  font-variation-settings: var(--font-headline-settings);
-  font-weight: var(--font-headline-weight);
 }
 
 .edit__role {
@@ -628,10 +633,7 @@
 }
 
 .edit__paper dt {
-  font-family: var(--font-headline);
   font-size: var(--text-lg);
-  font-variation-settings: var(--font-headline-settings);
-  font-weight: var(--font-headline-weight);
   line-height: var(--leading-snug);
 }
 
@@ -718,10 +720,6 @@
   min-height: 60svh;
   padding: var(--space-8) var(--space-gutter);
   text-align: center;
-}
-
-.placeholder-page h1 {
-  font-size: var(--text-3xl);
 }
 
 .placeholder-page__dek {

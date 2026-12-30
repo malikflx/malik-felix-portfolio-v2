@@ -4,7 +4,8 @@
  *
  * "opsz" builds carry both the weight and optical-size axes.
  *   DM Sans Variable      body text, UI. weight 100–1000, opsz 9–40
- *   Bodoni Moda Variable  logo face; headline candidate. weight 400–900, opsz 6–96
+ *   Bodoni Moda Variable  logo face, italic lines. weight 400–900, opsz 6–96
+ *   Anton                 cover line and headings. One weight, no italic
  *
  * We declare the faces ourselves instead of importing Fontsource's CSS. Every
  * one of its subsets lists the space character in its unicode-range, so any
@@ -45,4 +46,12 @@
   font-weight: 400 900;
   src: url('@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-italic.woff2')
     format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');
 }

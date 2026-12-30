@@ -70,12 +70,12 @@ export default defineConfig(({ mode }) => {
       formatting: 'none',
       // vite-react-ssg preloads every font and image on every page (images
       // with a crossorigin flag the <img> doesn't have, so they'd download
-      // twice). Keep only the body font, used everywhere; the rest load when
-      // a page uses them.
+      // twice). Keep only the body font and Anton, used at the top of nearly
+      // every page; the rest load when a page uses them.
       onPageRendered(_route, html) {
         return html
           .replace(
-            /<link rel="preload" as="font"[^>]*href="(?![^"]*dm-sans-latin-opsz-normal)[^"]*"[^>]*>/g,
+            /<link rel="preload" as="font"[^>]*href="(?![^"]*(?:dm-sans-latin-opsz-normal|anton-latin))[^"]*"[^>]*>/g,
             '',
           )
           .replace(/<link rel="preload" as="image"[^>]*>/g, '')
