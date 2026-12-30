@@ -38,8 +38,10 @@ export const outOfCycle = {
   subscribe: 'https://outofcycle.substack.com/subscribe',
 }
 
+export const email = 'malikfelix50@gmail.com'
+
 export const contactLinks = [
-  { label: 'Email', href: 'mailto:malikfelix50@gmail.com' },
+  { label: 'Email', href: `mailto:${email}` },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/malikfelix/' },
   { label: 'GitHub', href: 'https://github.com/malikflx' },
   { label: 'Substack', href: outOfCycle.home },
