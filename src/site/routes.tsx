@@ -3,12 +3,14 @@ import Layout from './Layout'
 import Home from './pages/Home'
 import Placeholder from './pages/Placeholder'
 import Talks from './pages/Talks'
+import TheEdit from './pages/TheEdit'
 import TypeSpecimen from './pages/TypeSpecimen'
 import { sections } from './content/site'
 
 // One entry per page. Each route here becomes its own pre-rendered HTML file.
 // Sections missing from `built` show a placeholder until Phase 4 builds them.
 const built: Record<string, Pick<RouteRecord, 'element' | 'entry'>> = {
+  '/about': { element: <TheEdit />, entry: 'src/site/pages/TheEdit.tsx' },
   '/talks': { element: <Talks />, entry: 'src/site/pages/Talks.tsx' },
 }
 
