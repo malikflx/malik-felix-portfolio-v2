@@ -381,6 +381,132 @@
   color: var(--color-text);
 }
 
+/* Talks & Topics: a narrow left column for titles, a wider right one for text */
+.talks {
+  display: grid;
+  gap: var(--space-section);
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: var(--space-section) var(--space-gutter);
+}
+
+.talks__header,
+.talk,
+.talks__credits > div,
+.talks__book {
+  display: grid;
+  gap: var(--space-4) var(--space-7);
+}
+
+.talks__header h1 {
+  font-size: var(--text-3xl);
+}
+
+.talks__intro {
+  display: grid;
+  gap: var(--space-4);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  color: var(--color-text-muted);
+}
+
+.talks__jump {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.talk {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--rule-thin) solid var(--color-rule);
+}
+
+.talk + .talk {
+  margin-top: var(--space-8);
+}
+
+.talk__title {
+  font-size: min(var(--text-2xl), 3rem); /* keeps "The Well-Placed No" on one line */
+}
+
+.talk__title em {
+  display: inline-block; /* "(the long way)" moves to a new line whole */
+}
+
+.talk__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: var(--measure);
+}
+
+.talk__essay {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.talk__essay a {
+  color: var(--color-text);
+}
+
+.talks__credits {
+  margin: var(--space-5) 0 0;
+  border-bottom: var(--rule-thin) solid var(--color-rule);
+}
+
+.talks__credits > div {
+  row-gap: var(--space-1);
+  align-items: baseline;
+  padding-block: var(--space-4);
+  border-top: var(--rule-thin) solid var(--color-rule);
+}
+
+.talks__credits dt {
+  font-family: var(--font-headline);
+  font-size: var(--text-lg);
+  font-variation-settings: var(--font-headline-settings);
+  font-weight: var(--font-headline-weight);
+}
+
+.talks__credits dd {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.talks__book {
+  padding-top: var(--space-6);
+  border-top: var(--rule-thick) solid var(--color-text);
+}
+
+.talks__book h2 {
+  font-size: var(--text-2xl);
+}
+
+.talks__book > div {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.talks__email {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 56rem) {
+  .talks__header,
+  .talk,
+  .talks__credits > div,
+  .talks__book {
+    grid-template-columns: 5fr 6fr;
+  }
+
+  .talks__header {
+    align-items: end;
+  }
+}
+
 /* Placeholder section pages (until Phase 4) */
 .placeholder-page {
   display: grid;
