@@ -32,6 +32,7 @@ main h1:not(.cover__name),
 main h2:not(.kicker),
 main h3,
 .contents__title,
+.contact__label,
 .talks__credits dt,
 .edit__stop,
 .edit__paper dt {
@@ -395,24 +396,22 @@ main h1:not(.cover__name) {
   color: var(--color-text);
 }
 
-/* Talks & Topics: a narrow left column for titles, a wider right one for text */
-.talks {
+/* Section pages: shared frame, with the title on the left and the intro on the right */
+.page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-section);
   max-width: 76rem;
   margin: 0 auto;
   padding: var(--space-section) var(--space-gutter);
 }
 
-.talks__header,
-.talk,
-.talks__credits > div,
-.talks__book {
+.page__header {
   display: grid;
   gap: var(--space-4) var(--space-7);
 }
 
-.talks__intro {
+.page__intro {
   display: grid;
   gap: var(--space-4);
   font-size: var(--text-lg);
@@ -420,10 +419,28 @@ main h1:not(.cover__name) {
   color: var(--color-text-muted);
 }
 
-.talks__jump {
+.page__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
   font-size: var(--text-base);
   font-weight: 500;
   color: var(--color-text);
+}
+
+@media (min-width: 56rem) {
+  .page__header {
+    grid-template-columns: 5fr 6fr;
+    align-items: end;
+  }
+}
+
+/* Talks & Topics: a narrow left column for titles, a wider right one for text */
+.talk,
+.talks__credits > div,
+.talks__invite {
+  display: grid;
+  gap: var(--space-4) var(--space-7);
 }
 
 .talk {
@@ -481,21 +498,25 @@ main h1:not(.cover__name) {
   font-size: var(--text-lg);
 }
 
+.talks__credits dd a {
+  color: var(--color-text);
+}
+
 .talks__credits dd {
   margin: 0;
   color: var(--color-text-muted);
 }
 
-.talks__book {
+.talks__invite {
   padding-top: var(--space-6);
   border-top: var(--rule-thick) solid var(--color-text);
 }
 
-.talks__book h2 {
+.talks__invite h2 {
   font-size: var(--text-2xl);
 }
 
-.talks__book > div {
+.talks__invite > div {
   display: grid;
   gap: var(--space-4);
 }
@@ -507,50 +528,15 @@ main h1:not(.cover__name) {
 }
 
 @media (min-width: 56rem) {
-  .talks__header,
   .talk,
   .talks__credits > div,
-  .talks__book {
+  .talks__invite {
     grid-template-columns: 5fr 6fr;
   }
 
-  .talks__header {
-    align-items: end;
-  }
 }
 
 /* The Edit: the out-of-order stops sit off the grid, the ordered list lines up */
-.edit {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-section);
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: var(--space-section) var(--space-gutter);
-}
-
-.edit__header {
-  display: grid;
-  gap: var(--space-4) var(--space-7);
-}
-
-.edit__intro {
-  display: grid;
-  gap: var(--space-4);
-  font-size: var(--text-lg);
-  line-height: var(--leading-snug);
-  color: var(--color-text-muted);
-}
-
-.edit__jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  font-size: var(--text-base);
-  font-weight: 500;
-  color: var(--color-text);
-}
-
 .edit__year {
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
@@ -653,11 +639,6 @@ main h1:not(.cover__name) {
 }
 
 @media (min-width: 56rem) {
-  .edit__header {
-    grid-template-columns: 5fr 6fr;
-    align-items: end;
-  }
-
   .edit__scenes {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     row-gap: var(--space-8);
@@ -700,6 +681,137 @@ main h1:not(.cover__name) {
 
   .edit__role {
     grid-column: auto;
+  }
+}
+
+/* Contact */
+.copy-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.copy-email button {
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule-thin);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.copy-email button:hover {
+  color: var(--color-text);
+}
+
+.copy-email span {
+  font-size: var(--text-sm);
+}
+
+.contact__list {
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--rule-thin) solid var(--color-rule);
+}
+
+.contact__row {
+  display: grid;
+  gap: var(--space-2) var(--space-7);
+  padding-block: var(--space-5);
+  border-top: var(--rule-thin) solid var(--color-rule);
+}
+
+.contact__row h2,
+.contact__row h3 {
+  font-size: var(--text-2xl);
+}
+
+.contact__reason {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-weight: 500;
+}
+
+.contact__quotes ul {
+  display: grid;
+  gap: var(--space-6) var(--space-7);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact__quotes figure {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.contact__quotes blockquote {
+  margin: 0;
+  font-size: var(--text-lg);
+  text-wrap: pretty;
+}
+
+.contact__quotes figcaption {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.contact__quotes figcaption span {
+  display: block;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.contact__read {
+  padding-block: var(--space-6) 0;
+  border-top: var(--rule-thick) solid var(--color-text);
+}
+
+.contact__link {
+  align-items: baseline;
+  padding-block: var(--space-4);
+  text-decoration: none;
+}
+
+.contact__label {
+  font-size: var(--text-xl);
+}
+
+.contact__handle {
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.contact__link:hover .contact__handle {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule-thin);
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 56rem) {
+  .contact__row {
+    grid-template-columns: 5fr 6fr;
+  }
+
+  .contact__quotes ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

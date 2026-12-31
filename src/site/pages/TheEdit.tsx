@@ -9,7 +9,7 @@ function Missing({ what }: { what: string }) {
 // The Edit (about): who Malik is, his path out of order, then in order, then the résumé.
 export default function TheEdit() {
   return (
-    <main className="edit">
+    <main className="page edit">
       <Head>
         <title>The Edit: About Malik Felix</title>
         <meta
@@ -18,15 +18,15 @@ export default function TheEdit() {
         />
       </Head>
 
-      <header className="edit__header">
+      <header className="page__header">
         <h1>The Edit</h1>
-        <div className="edit__intro">
+        <div className="page__intro">
           <p>
             I’m a software engineer at Greenhouse. I’m from Brooklyn, and I live in the Chicago area
             with my wife and our two kids. I got here through help desks and a bootcamp, and the
             degree came last.
           </p>
-          <p className="edit__jump">
+          <p className="page__jump">
             <a href="#in-order">Read it in order</a>
             <a href="#on-paper">Just the résumé</a>
           </p>
