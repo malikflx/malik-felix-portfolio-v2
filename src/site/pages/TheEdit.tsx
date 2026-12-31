@@ -14,7 +14,7 @@ export default function TheEdit() {
         <title>The Edit: About Malik Felix</title>
         <meta
           name="description"
-          content="Malik Felix is a software engineer at Greenhouse. His path ran through IT support, a bootcamp and a degree that came last."
+          content="Malik Felix is a software engineer. His path ran through IT support, a bootcamp and a degree that came last."
         />
       </Head>
 
@@ -22,9 +22,8 @@ export default function TheEdit() {
         <h1>The Edit</h1>
         <div className="page__intro">
           <p>
-            I’m a software engineer at Greenhouse. I’m from Brooklyn, and I live in the Chicago area
-            with my wife and our two kids. I got here through help desks and a bootcamp, and the
-            degree came last.
+            I’m a software engineer from Brooklyn, and I live in the Chicago area with my wife and our
+            two kids. I got here through help desks and a bootcamp, and the degree came last.
           </p>
           <p className="page__jump">
             <a href="#in-order">Read it in order</a>

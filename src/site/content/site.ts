@@ -25,11 +25,10 @@ export const sections: Section[] = [
 ]
 
 export const tickerItems = [
-  'Software engineer at Greenhouse',
+  'Software engineer',
   'Writing Out of Cycle',
   'Building Personifi',
-  'Co-leading /dev/color Chicago',
-  '/dev/color membership council',
+  'Building community in Chicago',
   'Grassroots Chicago founding team',
 ]
 
