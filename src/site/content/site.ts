@@ -6,13 +6,13 @@ export type Section = {
   dek: string
 }
 
-// The site's sections, in order. Drives the header nav, the contents list on
-// the cover and the placeholder pages.
+// The site's sections, in order. Drives the header nav and the contents list
+// on the cover.
 export const sections: Section[] = [
   {
     title: 'Features',
     path: '/features',
-    dek: 'Personifi, Out of Cycle, and the communities I help run.',
+    dek: 'Out of Cycle, the communities I help run, and Personifi.',
   },
   { title: 'The Edit', path: '/about', dek: 'My path, out of order, then in order.' },
   {
