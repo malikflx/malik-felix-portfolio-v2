@@ -1,6 +1,7 @@
 import type { RouteRecord } from 'vite-react-ssg'
 import Layout from './Layout'
 import Contact from './pages/Contact'
+import Credits from './pages/Credits'
 import Home from './pages/Home'
 import Placeholder from './pages/Placeholder'
 import Talks from './pages/Talks'
@@ -12,6 +13,7 @@ import { sections } from './content/site'
 const built: Record<string, Pick<RouteRecord, 'element' | 'entry'>> = {
   '/about': { element: <TheEdit />, entry: 'src/site/pages/TheEdit.tsx' },
   '/contact': { element: <Contact />, entry: 'src/site/pages/Contact.tsx' },
+  '/credits': { element: <Credits />, entry: 'src/site/pages/Credits.tsx' },
   '/talks': { element: <Talks />, entry: 'src/site/pages/Talks.tsx' },
 }
 

@@ -22,7 +22,7 @@ export default function LatestPost() {
         </article>
       ) : (
         <p className="latest__excerpt">
-          Late to finish school, late to software, and honestly late with this newsletter too.
+          Late to finish school, late to software, and late with this newsletter too.
         </p>
       )}
       <p className="latest__links">

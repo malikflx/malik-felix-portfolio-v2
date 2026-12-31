@@ -815,6 +815,70 @@ main h1:not(.cover__name) {
   }
 }
 
+/* Credits: centered, like the end of a film */
+.credits {
+  text-align: center;
+}
+
+.credits__header {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+}
+
+.credits__header p {
+  max-width: 34ch;
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  color: var(--color-text-muted);
+  text-wrap: balance;
+}
+
+.credits__roll {
+  display: grid;
+  gap: var(--space-9);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credits__roll li {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+}
+
+.credits__roll h2 {
+  font-size: var(--text-3xl);
+  text-wrap: balance;
+}
+
+.credits__roll h2 a {
+  text-decoration: none;
+}
+
+.credits__roll h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule-thick);
+  text-underline-offset: 0.12em;
+}
+
+.credits__thanks {
+  max-width: 44ch;
+  text-wrap: balance;
+}
+
+.credits__end {
+  max-width: 44ch;
+  margin-inline: auto;
+  color: var(--color-text-muted);
+  text-wrap: balance;
+}
+
+.credits__end a {
+  color: var(--color-text);
+}
+
 /* A fact still missing from the page. None should be left at launch. */
 .todo {
   padding: 0.1em 0.4em;
