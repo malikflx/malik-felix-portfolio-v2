@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
+import ScrollOnNavigate from './components/ScrollOnNavigate'
 import SiteHeader from './components/SiteHeader'
 import SiteFooter from './components/SiteFooter'
 
@@ -26,6 +27,7 @@ export default function Layout() {
         <Outlet />
       </div>
       <SiteFooter />
+      <ScrollOnNavigate />
     </>
   )
 }

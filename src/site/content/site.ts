@@ -18,10 +18,10 @@ export const sections: Section[] = [
   {
     title: 'Talks & Topics',
     path: '/talks',
-    dek: 'Three talks, and how to book one.',
+    dek: 'What I talk about, and how to invite me.',
   },
   { title: 'Credits', path: '/credits', dek: 'The organizations that shaped me.' },
-  { title: 'Contact', path: '/contact', dek: 'Email, LinkedIn, and the rest.' },
+  { title: 'Contact', path: '/contact', dek: 'A few good reasons to write.' },
 ]
 
 export const tickerItems = [
@@ -41,9 +41,9 @@ export const outOfCycle = {
 export const email = 'malikfelix50@gmail.com'
 
 export const contactLinks = [
-  { label: 'Email', href: `mailto:${email}` },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/malikfelix/' },
-  { label: 'GitHub', href: 'https://github.com/malikflx' },
-  { label: 'Substack', href: outOfCycle.home },
-  { label: 'Instagram', href: 'https://www.instagram.com/_malikfelix/' },
+  { label: 'Email', href: `mailto:${email}`, handle: email },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/malikfelix/', handle: 'in/malikfelix' },
+  { label: 'GitHub', href: 'https://github.com/malikflx', handle: 'malikflx' },
+  { label: 'Substack', href: outOfCycle.home, handle: 'Out of Cycle' },
+  { label: 'Instagram', href: 'https://www.instagram.com/_malikfelix/', handle: '@_malikfelix' },
 ]

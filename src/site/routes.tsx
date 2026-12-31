@@ -1,5 +1,6 @@
 import type { RouteRecord } from 'vite-react-ssg'
 import Layout from './Layout'
+import Contact from './pages/Contact'
 import Home from './pages/Home'
 import Placeholder from './pages/Placeholder'
 import Talks from './pages/Talks'
@@ -10,6 +11,7 @@ import { sections } from './content/site'
 // Sections missing from `built` show a placeholder until Phase 4 builds them.
 const built: Record<string, Pick<RouteRecord, 'element' | 'entry'>> = {
   '/about': { element: <TheEdit />, entry: 'src/site/pages/TheEdit.tsx' },
+  '/contact': { element: <Contact />, entry: 'src/site/pages/Contact.tsx' },
   '/talks': { element: <Talks />, entry: 'src/site/pages/Talks.tsx' },
 }
 
